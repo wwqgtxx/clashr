@@ -398,8 +398,8 @@ func DefaultRawConfig() *RawConfig {
 				"https://[2606:4700:4700::1111]/dns-query",
 			},
 			FakeIPFilter: []string{
-				"dns.msftnsci.com",
-				"www.msftnsci.com",
+				"dns.msftncsi.com",
+				"www.msftncsi.com",
 				"www.msftconnecttest.com",
 			},
 			FakeIPFilterMode: C.FilterBlackList,
