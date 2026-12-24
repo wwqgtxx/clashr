@@ -8,6 +8,7 @@ import (
 	"net/netip"
 	"time"
 
+	"github.com/metacubex/mihomo/common/httputils"
 	"github.com/metacubex/mihomo/component/ca"
 	"github.com/metacubex/mihomo/component/resolver"
 	C "github.com/metacubex/mihomo/constant"
@@ -64,7 +65,7 @@ func (doh *dohClient) ExchangeContext(ctx context.Context, m *D.Msg) (msg *D.Msg
 }
 
 func (doh *dohClient) ResetConnection() {
-	doh.transport.CloseIdleConnections()
+	httputils.CloseTransport(doh.transport)
 }
 
 // newRequest returns a new DoH request given a dns.Msg.
