@@ -191,12 +191,16 @@ func RuleProviders() map[string]P.RuleProvider {
 }
 
 // UpdateRules handle update rules
-func UpdateRules(newRules []C.Rule, newSubRules map[string][]C.Rule, newProviders map[string]P.RuleProvider) {
+func UpdateRules(newRules []C.Rule, newSubRules map[string][]C.Rule, newProviders map[string]P.RuleProvider) (oldRules []C.Rule, oldSubRules map[string][]C.Rule, oldProviders map[string]P.RuleProvider) {
 	configMux.Lock()
+	oldRules = rules
+	oldSubRules = subRules
+	oldProviders = ruleProviders
 	rules = newRules
 	subRules = newSubRules
 	ruleProviders = newProviders
 	configMux.Unlock()
+	return
 }
 
 // Proxies return all proxies
@@ -210,11 +214,14 @@ func Providers() map[string]P.ProxyProvider {
 }
 
 // UpdateProxies handle update proxies
-func UpdateProxies(newProxies map[string]C.Proxy, newProviders map[string]P.ProxyProvider) {
+func UpdateProxies(newProxies map[string]C.Proxy, newProviders map[string]P.ProxyProvider) (oldProxies map[string]C.Proxy, oldProviders map[string]P.ProxyProvider) {
 	configMux.Lock()
+	oldProxies = proxies
+	oldProviders = providers
 	proxies = newProxies
 	providers = newProviders
 	configMux.Unlock()
+	return
 }
 
 // Mode return current mode
