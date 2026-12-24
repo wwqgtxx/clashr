@@ -43,6 +43,7 @@ const (
 	MIERU
 	SUDOKU
 	TRUSTTUNNEL
+	NAIVE
 	SHADOWQUIC
 	INNER
 	DNS
@@ -126,6 +127,8 @@ func (t Type) String() string {
 		return "Sudoku"
 	case TRUSTTUNNEL:
 		return "TrustTunnel"
+	case NAIVE:
+		return "Naive"
 	case SHADOWQUIC:
 		return "ShadowQuic"
 	case INNER:
@@ -178,6 +181,8 @@ func ParseType(t string) (*Type, error) {
 		res = SUDOKU
 	case "TRUSTTUNNEL":
 		res = TRUSTTUNNEL
+	case "NAIVE":
+		res = NAIVE
 	case "SHADOWQUIC":
 		res = SHADOWQUIC
 	case "INNER":
